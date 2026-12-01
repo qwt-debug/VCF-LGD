@@ -1,0 +1,22 @@
+# VCF-LGD parameters. Top-k and threshold apply to the generic ROS node only.
+# Confidence combination is fixed to min, as in the paper.
+lgd_sectors: 60
+lgd_vertical_layers: 30
+lgd_max_range: 80.0
+lgd_virtual_rotation_mode: full_3d
+lgd_vertical_layer_min: 1
+lgd_vertical_layer_max: 30
+lgd_perturbation_half_steps: 3
+lgd_variance_weight_c: 2.0
+lgd_confidence_eta: 0.2
+lgd_start_compare_id: 0
+lgd_recent_exclude_k: 0
+candidate_min_time_diff: 10.0
+min_range: 0.0
+max_range: 80.0
+use_z_filter: false
+z_min: -2.0
+z_max: 2.0
+voxel_leaf_size: 0.0
+top_k: 3
+similarity_threshold: 0.98

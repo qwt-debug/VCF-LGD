@@ -1,0 +1,51 @@
+<launch>
+  <arg name="sequence" default="Dynamic01"/>
+  <arg name="use_sim_time" default="true"/>
+  <arg name="run_fast_lio" default="true"/>
+  <arg name="run_bridge" default="true"/>
+  <arg name="use_v1_relay" default="false"/>
+  <arg name="fast_lio_rviz" default="false"/>
+  <arg name="output_dir" default="$(find vcf_lgd_benchmark)/results/$(arg sequence)"/>
+  <param name="/use_sim_time" value="$(arg use_sim_time)"/>
+  <include if="$(arg run_fast_lio)" file="$(find vcf_lgd_benchmark)/launch/fast_lio_m3dgr.launch">
+    <arg name="rviz" value="$(arg fast_lio_rviz)"/>
+    <arg name="lidar_topic" value="$(eval '/livox/mid360/lidar_v1' if arg('use_v1_relay') else '/livox/mid360/lidar')"/>
+  </include>
+  <node if="$(arg run_bridge)" pkg="vcf_lgd_benchmark" type="m3dgr_livox_bridge.py" name="mid360_bridge" output="screen">
+    <param name="input_topic" value="/livox/mid360/lidar"/>
+    <param name="output_topic" value="/livox/mid360/points"/>
+    <param name="msg_variant" value="v2"/>
+    <param name="fields_mode" value="xyzirtl"/>
+    <param name="relay_v1_topic" value="$(eval '/livox/mid360/lidar_v1' if arg('use_v1_relay') else '')"/>
+  </node>
+  <node pkg="vcf_lgd_benchmark" type="vcf_lgd_pr_node" name="vcf_lgd_pr_node" output="screen" required="true">
+    <rosparam command="load" file="$(find vcf_lgd_ros)/config/vcf_lgd.yaml"/>
+    <rosparam command="load" file="$(find vcf_lgd_benchmark)/config/evaluation.yaml"/>
+    <rosparam>
+      input_type: pointcloud2
+      points_topic: /livox/mid360/points
+      odom_topic: /Odometry
+      gt_topic: /vrpn_client_node/UGV/pose
+      gt_message_type: pose_stamped
+      imu_topic: /livox/mid360/imu
+      frame_id: livox_frame
+      transform_input_to_base: false
+      wait_for_transform: false
+      allow_identity_if_tf_missing: false
+      approx_sync_queue_size: 60
+      odom_cache_duration: 10.0
+      odom_max_time_diff: 0.1
+      input_pending_queue_size: 200
+      gt_cache_duration: 600.0
+      gt_max_time_diff: 0.1
+      enable_gravity_alignment: true
+      gravity_init_duration: 1.0
+      gravity_min_samples: 50
+      gravity_accel_sign: 0.0
+      gravity_imu_to_body_roll_deg: 0.0
+      gravity_imu_to_body_pitch_deg: 0.0
+      gravity_imu_to_body_yaw_deg: 0.0
+    </rosparam>
+    <param name="output_dir" value="$(arg output_dir)"/>
+  </node>
+</launch>

@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>livox_ros_driver</name>
+  <version>0.0.1</version>
+  <description>Message-only ROS1 compatibility package for bag playback; no hardware driver.</description>
+  <maintainer email="2235637318@qq.com">Wentao Qin</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <build_depend>message_generation</build_depend>
+  <depend>std_msgs</depend>
+  <exec_depend>message_runtime</exec_depend>
+  <export/>
+</package>

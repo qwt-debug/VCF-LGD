@@ -1,0 +1,67 @@
+<launch>
+  <arg name="rviz" default="false"/>
+  <arg name="lidar_topic" default="/livox/mid360/lidar"/>
+  <!-- Parameters are global, matching the upstream ROS1 FAST-LIO2 node. -->
+  <rosparam>
+    common:
+      lid_topic: /livox/mid360/lidar
+      imu_topic: /livox/mid360/imu
+      time_sync_en: false
+      time_offset_lidar_to_imu: 0.0
+    preprocess:
+      lidar_type: 1
+      scan_line: 4
+      blind: 0.5
+    mapping:
+      acc_cov: 0.1
+      gyr_cov: 0.1
+      b_acc_cov: 0.0001
+      b_gyr_cov: 0.0001
+      fov_degree: 360
+      det_range: 100.0
+      extrinsic_est_en: false
+      extrinsic_T:
+      - -0.011
+      - -0.02329
+      - 0.04412
+      extrinsic_R:
+      - 1
+      - 0
+      - 0
+      - 0
+      - 1
+      - 0
+      - 0
+      - 0
+      - 1
+    publish:
+      path_en: false
+      scan_publish_en: true
+      dense_publish_en: true
+      scan_bodyframe_pub_en: true
+    pcd_save:
+      pcd_save_en: false
+      interval: -1
+    feature_extract_enable: false
+    point_filter_num: 3
+    max_iteration: 3
+    filter_size_surf: 0.5
+    filter_size_map: 0.5
+    cube_side_length: 1000.0
+    runtime_pos_log_enable: false
+  </rosparam>
+  <param name="common/lid_topic" value="$(arg lidar_topic)"/>
+  <node pkg="fast_lio" type="fastlio_mapping" name="laserMapping" output="screen">
+    <remap from="/Odometry" to="/Odometry_fastlio_raw"/>
+  </node>
+  <node pkg="vcf_lgd_benchmark" type="fastlio_odom_to_base" name="fastlio_odom_to_base" output="screen">
+    <param name="input_topic" value="/Odometry_fastlio_raw"/>
+    <param name="output_topic" value="/Odometry"/>
+    <param name="base_frame_id" value="livox_frame"/>
+    <rosparam param="base_to_imu_translation">[0.011, 0.02329, -0.04412]</rosparam>
+    <rosparam param="base_to_imu_rotation">[1,0,0,0,1,0,0,0,1]</rosparam>
+  </node>
+  <group if="$(arg rviz)">
+    <node pkg="rviz" type="rviz" name="fast_lio_rviz" args="-d $(find fast_lio)/rviz_cfg/loam_livox.rviz"/>
+  </group>
+</launch>

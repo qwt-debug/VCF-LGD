@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>vcf_lgd_benchmark</name>
+  <version>0.1.0</version>
+  <description>VCF-LGD M3DGR pair-level benchmark.</description>
+  <maintainer email="2235637318@qq.com">Wentao Qin</maintainer>
+  <license>BSD-3-Clause</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>roscpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>tf</depend>
+  <depend>pcl_ros</depend>
+  <depend>pcl_conversions</depend>
+  <depend>roslib</depend>
+  <depend>rospy</depend>
+  <depend>vcf_lgd_ros</depend>
+  <build_depend>eigen</build_depend>
+  <build_export_depend>eigen</build_export_depend>
+  <exec_depend>fast_lio</exec_depend>
+  <exec_depend>livox_ros_driver</exec_depend>
+  <exec_depend>livox_ros_driver2</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>rosbag</exec_depend>
+  <export/>
+</package>
