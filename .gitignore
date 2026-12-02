@@ -1,0 +1,21 @@
+# Build artifacts
+build/
+devel/
+install/
+*.o
+*.so
+*.a
+
+# Generated benchmark results
+/benchmark/vcf_lgd_benchmark/results/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Dataset files
+*.bag
+
+# IDE configuration
+.vscode/
+.idea/
